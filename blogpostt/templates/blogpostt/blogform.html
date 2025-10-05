@@ -1,0 +1,17 @@
+{% load static %}
+<!doctype html>
+<html>
+<head>
+  <title>New Post</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <h1>Create / Edit Post</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Save</button>
+  </form>
+  <p><a href="{% url 'blog_list' %}">Cancel</a></p>
+</body>
+</html>
